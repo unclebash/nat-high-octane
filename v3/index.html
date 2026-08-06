@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>NATALIE STAVOLA | Intention Expert & Thought Leader</title>
+  <meta name="description" content="Subconscious restructuring and systemic performance intervention for elite operators, corporate executives, and high-stakes leaders.">
+  
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Grotesk:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "primary": "#d8b4fe",
+                    "primary-container": "#7C3AED",
+                    "surface": "#121414",
+                    "background": "#121414",
+                    "on-surface": "#e2e2e2",
+                    "surface-container-highest": "#282a2b",
+                    "surface-container-high": "#1c1e1e",
+                    "on-primary-container": "#fff7f5",
+                    "on-surface-variant": "#c084fc"
+                },
+                "spacing": {
+                    "margin-mobile": "24px",
+                    "stack-lg": "80px",
+                    "stack-md": "40px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "unit": "8px"
+                },
+                "fontFamily": {
+                    "headline-lg": ["Anton"],
+                    "body-lg": ["Space Grotesk"],
+                    "display-lg": ["Anton"],
+                    "headline-lg-mobile": ["Anton"],
+                    "display-md": ["Anton"],
+                    "label-mono": ["Space Grotesk"],
+                    "body-md": ["Space Grotesk"]
+                },
+                "fontSize": {
+                    "display-lg": ["clamp(3.5rem, 8vw, 7.5rem)", {"lineHeight": "0.85", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                    "display-md": ["clamp(2.25rem, 6.5vw, 5rem)", {"lineHeight": "1.0", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                    "headline-lg": ["clamp(1.75rem, 4.5vw, 3rem)", {"lineHeight": "1.1", "fontWeight": "400"}],
+                    "body-lg": ["clamp(1.1rem, 2.5vw, 1.25rem)", {"lineHeight": "1.6", "fontWeight": "400"}]
+                }
+            },
+        },
+    }
+  </script>
+  
+  <style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .brutalist-border {
+        border: 1px solid #282a2b;
+    }
+    .brutalist-border-b {
+        border-bottom: 1px solid #282a2b;
+    }
+    .brutalist-button {
+        position: relative;
+        background: #121414;
+        border: 1.5px solid #7C3AED;
+        color: #fff7f5;
+        transition: all 0.2s ease;
+        box-shadow: 6px 6px 0px #7C3AED;
+    }
+    .brutalist-button:hover {
+        transform: translate(-3px, -3px);
+        box-shadow: 9px 9px 0px #7C3AED;
+    }
+    .brutalist-button:active {
+        transform: translate(2px, 2px);
+        box-shadow: 4px 4px 0px #7C3AED;
+    }
+    .chiaroscuro-img {
+        filter: grayscale(100%) contrast(140%) brightness(95%);
+    }
+    .offset-frame {
+        position: relative;
+    }
+    .offset-frame::after {
+        content: '';
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        right: -8px;
+        bottom: -8px;
+        border: 1px solid #282a2b;
+        z-index: -1;
+    }
+    .highlight-violet {
+        color: #7C3AED !important;
+        font-weight: 700;
+    }
+    .text-hollow-white {
+        color: transparent;
+        -webkit-text-stroke: 1.5px #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-white overflow-x-hidden pt-0">
+
+  <!-- ==========================================================================
+       GLOBAL FIXED BACKGROUND WEBGL SHADER CANVAS
+       ========================================================================== -->
+  <canvas id="bg-shader-canvas" class="fixed top-0 left-0 w-full h-full -z-20 block" style="pointer-events: none;"></canvas>
+
+  <!-- ==========================================================================
+       SIDEBAR BRAND SPINE & SLIDE-OUT DRAWER MENU
+       ========================================================================== -->
+  <!-- Brand spine triggers the side menu (Stretches from top to bottom on all screens) -->
+  <div onclick="toggleMenu()" class="fixed left-0 top-0 h-full w-12 md:w-16 bg-surface border-r border-surface-container-highest z-50 flex flex-col items-center py-6 md:py-10 cursor-pointer hover:bg-surface-container-high transition-colors select-none">
+    <!-- Hamburger indicator at top of spine -->
+    <span class="font-label-mono text-primary-container text-xs md:text-lg mb-8 md:mb-12">[ = ]</span>
+    <!-- Stacking letters vertically, spreading evenly to the bottom of the screen -->
+    <div class="flex-grow flex flex-col justify-between items-center text-primary-container uppercase font-bold text-base md:text-3xl leading-none">
+      <span>S</span>
+      <span>T</span>
+      <span>A</span>
+      <span>V</span>
+      <span>O</span>
+      <span>L</span>
+      <span>A</span>
+    </div>
+  </div>
+
+  <!-- Slide-out Drawer Menu -->
+  <div id="drawer-menu" class="fixed left-0 top-0 h-full w-80 bg-surface/95 backdrop-blur-md border-r-2 border-primary-container z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+    <div class="p-6 border-b border-surface-container-highest flex justify-between items-center">
+      <h2 class="font-display-md text-3xl text-primary-container leading-none">STAVOLA</h2>
+      <button onclick="toggleMenu()" class="font-label-mono text-primary-container text-lg">[ X ]</button>
+    </div>
+    <div class="flex-grow flex flex-col py-6">
+      <a onclick="toggleMenu()" class="text-on-surface hover:text-white hover:bg-primary-container p-4 font-label-mono text-label-mono transition-all duration-200" href="#tactics">// TACTICS</a>
+      <a onclick="toggleMenu()" class="text-on-surface hover:text-white hover:bg-primary-container p-4 font-label-mono text-label-mono transition-all duration-200" href="#services">// SERVICES</a>
+      <a onclick="toggleMenu()" class="text-on-surface hover:text-white hover:bg-primary-container p-4 font-label-mono text-label-mono transition-all duration-200" href="#endorsements">// QUOTES</a>
+      <a onclick="toggleMenu()" class="text-on-surface hover:text-white hover:bg-primary-container p-4 font-label-mono text-label-mono transition-all duration-200" href="#proof">// PROOF</a>
+      <a onclick="toggleMenu()" class="text-on-surface hover:text-white hover:bg-primary-container p-4 font-label-mono text-label-mono transition-all duration-200" href="#booking">// BOOKING</a>
+    </div>
+    <div class="p-6 mt-auto">
+      <a href="#booking" onclick="toggleMenu()" class="w-full brutalist-button font-label-mono text-label-mono py-4 px-2 text-center block">
+        BOOK INTAKE
+      </a>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================== -->
+  <main class="ml-12 md:ml-16">
+    
+    <!-- 1. THE DOMINANCE DISPLAY (HERO - transparent bg to show shader) -->
+    <section class="relative h-screen w-full flex items-center overflow-hidden border-b border-surface-container-highest bg-transparent" id="hero">
+      
+      <!-- Full-Screen Video Background Container (Second to topmost layer, z-0) -->
+      <div class="absolute inset-0 w-full h-full z-0 bg-black overflow-hidden">
+        <!-- Grayscale video pulling from the local assets folder relative path -->
+        <video id="hero-banner-video" class="w-full h-full object-cover object-center grayscale brightness-[0.75] opacity-90" src="assets/Video_banner%20universal.mp4" autoplay loop muted playsinline></video>
+        <!-- Horizontal text backdrop gradient: Solid black on the left, fading to transparent on the right -->
+        <div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent pointer-events-none z-10 w-full md:w-3/4"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/50 pointer-events-none z-10"></div>
+      </div>
+
+      <div class="w-full px-margin-desktop grid grid-cols-12 gap-gutter items-center relative z-20">
+        <!-- Hero Text Layout: "Intention Expert" moved ABOVE Natalie's name, styled in signature violet -->
+        <div class="col-span-12 md:col-span-8 relative">
+          <span class="font-label-mono text-sm md:text-base tracking-[0.2em] font-bold text-primary-container uppercase mb-4 block select-none">
+            // INTENTION EXPERT & THOUGHT LEADER
+          </span>
+          <h1 class="font-display-lg text-display-lg leading-[0.85] mb-8 text-white select-none whitespace-normal break-words">
+            NATALIE<br/>STAVOLA
+          </h1>
+          <p class="font-body-lg text-lg md:text-xl text-neutral-300 uppercase tracking-wide max-w-xl">
+            Removing the invisible psychological barriers that stop good people from creating the world they actually want.
+          </p>
+        </div>
+      </div>
+      
+      <!-- Positioned right at bottom of viewport -->
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20">
+        <a href="#framework" class="font-label-mono text-sm tracking-widest text-primary-container hover:text-white uppercase transition-colors flex items-center gap-2">
+          <span>SCROLL [arrow]</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. THE PHILOSOPHY (transparent bg to expose the moving WebGL shader) -->
+    <section class="relative py-32 border-b border-surface-container-highest overflow-hidden bg-transparent" id="framework">
+      <div class="px-margin-desktop">
+        <div class="max-w-5xl mx-auto text-left">
+          <span class="font-label-mono text-primary-container text-sm tracking-widest block mb-8 uppercase">// PHILOSOPHY: THE PSYCHOLOGY BEHIND A BETTER WORLD</span>
+          
+          <p class="font-body-lg text-xl md:text-3xl text-neutral-300 leading-relaxed mb-16 max-w-4xl">
+            Natalie Stavola fuses <span class="highlight-violet">depth psychology</span>, <span class="highlight-violet">nervous system regulation</span>, and <span class="highlight-violet">energetic unblocking</span> to map invisible barriers—the limiting beliefs and unhealed patterns dictating decisions, relationships, and financial reality.
+          </p>
+          
+          <!-- Large Typographic Statement: Hollow + Solid Purple Brutalist styling -->
+          <h2 class="font-display-md text-display-md leading-[0.95] uppercase tracking-tight">
+            <span class="text-hollow-white block mb-3">HEALING IS NOT SELF-HELP;</span>
+            <span class="text-primary-container block">IT IS ECONOMIC INFRASTRUCTURE.</span>
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THE TACTICAL ADVANTAGE (transparent bg, rotating imposing iris outline on right) -->
+    <section class="relative py-stack-lg bg-transparent border-b border-surface-container-highest overflow-hidden" id="tactics">
+      
+      <!-- Imposing absolute container (overflowing top/bottom) for the rotating iris outline on the right -->
+      <div class="absolute right-[-45%] md:right-[-15%] top-[-20%] bottom-[-20%] h-[140%] aspect-square flex items-center justify-center pointer-events-none z-0">
+        <div class="w-full h-full rounded-full overflow-hidden bg-transparent">
+          <!-- Transparent outline PNG, pupil shifted lower with object-[center_62%]. Animates with very subtle scroll rotation -->
+          <img id="tactics-eye" class="w-full h-full object-cover object-[center_62%] opacity-60 transition-transform duration-75 ease-out" alt="Tactical Advantage Eye Outline" src="https://images.squarespace-cdn.com/content/6a6beb1e20f357429bbda93c/ad2ec94c-b97a-4edd-9227-3c60b9a44772/iris-outline.png?content-type=image%2Fpng"/>
+        </div>
+      </div>
+
+      <div class="px-margin-desktop relative z-10">
+        <div class="flex flex-col md:flex-row items-center gap-12 justify-between">
+          <!-- Text block (No borders or outline boxes, width constrained to not cover the eye fully on desktop) -->
+          <div class="w-full md:w-1/2">
+            <p class="font-label-mono text-label-mono text-primary-container mb-4 uppercase">// THE TACTICAL ADVANTAGE</p>
+            <h2 class="font-display-md text-5xl leading-tight mb-8 uppercase text-white">APPLIED NEURO-LINGUISTIC PROGRAMMING (NLP)</h2>
+            <p class="font-body-lg text-lg text-white mb-6">
+              Authority is earned, not assumed. Natalie utilizes advanced NLP as a tactical framework for high-stakes environments. This is the science of language and neuro-hacking.
+            </p>
+            <p class="font-body-lg text-lg text-white">
+              By understanding how people actually think and communicate, decision-makers gain a clear advantage: the ability to read a room, resolve hidden friction, and lead with genuine, grounded influence.
+            </p>
+          </div>
+          <!-- Dummy spacer to preserve layouts on large screens -->
+          <div class="w-full md:w-1/2 h-48 md:h-96 pointer-events-none"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THE BEHAVIORAL LABORATORY (Fixed Height Section with Parallax Quote) -->
+    <section id="bio" class="relative overflow-hidden h-[500px] md:h-[650px] border-b border-surface-container-highest bg-background">
+      <!-- Fixed background image, locked strictly to top/bottom of section, anchored at 15% top to frame her head/face correctly -->
+      <img id="bio-banner" class="absolute inset-0 w-full h-full object-cover object-[center_15%] grayscale brightness-[0.65]" alt="Natalie Stavola - Biography Banner" src="https://images.squarespace-cdn.com/content/6a6beb1e20f357429bbda93c/12526b4b-d571-4bea-8a21-ae8062f07fff/hero+image+edited+banner.jpeg?content-type=image%2Fjpeg"/>
+      <!-- Soft dark gradient overlay -->
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black/60 pointer-events-none"></div>
+      
+      <!-- Text Layer: starts on top, slides down to land at bottom on scroll -->
+      <div class="relative z-10 h-full flex items-center px-margin-desktop">
+        <div id="bio-quote" class="max-w-xl md:max-w-2xl bg-black/85 border border-primary-container p-8 backdrop-blur-sm transition-all duration-75 ease-out shadow-[12px_12px_0px_#7C3AED] mt-[-60px]">
+          <p class="font-label-mono text-primary-container text-xs block mb-4 uppercase">// THE BEHAVIORAL LABORATORY</p>
+          <p class="font-body-lg text-lg md:text-2xl text-white leading-tight uppercase font-bold mb-6">
+            "I spent years managing high-ego environments in the entertainment industry. True authority isn't about volume; it’s about regulating your nervous system and instantly turning pressure into presence."
+          </p>
+          <p class="font-label-mono text-sm text-neutral-300 font-bold">
+            — NATALIE STAVOLA
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SERVICES (AVAILABLE FOR - transparent bg to show shader) -->
+    <section class="py-stack-lg border-b border-surface-container-highest bg-transparent" id="services">
+      <div class="px-margin-desktop">
+        <span class="font-label-mono text-primary-container text-sm tracking-widest block mb-4 uppercase">// SERVICES</span>
+        <h2 class="font-display-md text-7xl mb-stack-md uppercase text-white">AVAILABLE FOR</h2>
+        <div class="border-t border-surface-container-highest">
+          
+          <!-- KEYNOTES ACCORDION -->
+          <details class="group border-b border-surface-container-highest">
+            <summary class="flex justify-between items-center p-8 cursor-pointer list-none hover:bg-surface-container/60 transition-colors">
+              <h3 class="font-headline-lg text-4xl uppercase text-white">I. KEYNOTES & SPEAKING</h3>
+              <span class="font-headline-lg text-4xl text-white group-open:hidden">+</span>
+              <span class="font-headline-lg text-4xl text-white hidden group-open:inline">-</span>
+            </summary>
+            <div class="px-8 pb-12 grid grid-cols-1 md:grid-cols-2 gap-12 bg-background/90 p-6 brutalist-border">
+              <div>
+                <p class="font-body-lg text-body-lg text-white mb-6">
+                  Delivering high-impact thought leadership on human behavior, authenticity, and social change, Natalie decodes human behavior in real time. Natalie teaches teams how to command magnetic authority, overcome imposter syndrome, and fundamentally turn pressure into presence.
+                </p>
+                <div class="mt-8 space-y-4">
+                  <h4 class="font-label-mono text-xs text-primary-container uppercase font-bold">// SAMPLE TOPICS</h4>
+                  <ul class="space-y-3">
+                    <li class="flex gap-3 items-start">
+                      <span class="text-primary-container font-bold">•</span>
+                      <p class="font-body-md text-sm text-white"><strong>Why Good People Stay Small:</strong> The invisible psychology of power, visibility, and overcoming imposter syndrome.</p>
+                    </li>
+                    <li class="flex gap-3 items-start">
+                      <span class="text-primary-container font-bold">•</span>
+                      <p class="font-body-md text-sm text-white"><strong>The New Currency is Human Behavior:</strong> Why information is abundant, but behavioral execution is scarce.</p>
+                    </li>
+                    <li class="flex gap-3 items-start">
+                      <span class="text-primary-container font-bold">•</span>
+                      <p class="font-body-md text-sm text-white"><strong>Read The Room, Rule the Game:</strong> Navigate high-stakes environments with instinctive certainty.</p>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="flex flex-col gap-4 justify-between">
+                <div class="flex items-center gap-4 brutalist-border p-4 bg-background">
+                  <span class="material-symbols-outlined text-primary-container">stadium</span>
+                  <span class="font-label-mono text-white uppercase">Keynotes, Summits, & Institutional Keynotes</span>
+                </div>
+                <a href="#booking" class="brutalist-button py-4 font-label-mono text-center block text-white">INQUIRE FOR SPEAKING</a>
+              </div>
+            </div>
+          </details>
+          
+          <!-- EXECUTIVE ADVISORY ACCORDION -->
+          <details class="group border-b border-surface-container-highest">
+            <summary class="flex justify-between items-center p-8 cursor-pointer list-none hover:bg-surface-container/60 transition-colors">
+              <h3 class="font-headline-lg text-4xl uppercase text-white">II. GUIDED ADVISORY</h3>
+              <span class="font-headline-lg text-4xl text-white group-open:hidden">+</span>
+              <span class="font-headline-lg text-4xl text-white hidden group-open:inline">-</span>
+            </summary>
+            <div class="px-8 pb-12 bg-background/90 p-6 brutalist-border">
+              <p class="font-body-lg text-body-lg text-white mb-8">
+                Private, systemic intervention for decision-makers and visionaries focused on measurable behavioral change. This methodology eliminates internal friction to maximize leadership performance:
+              </p>
+              
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                <!-- PHASE I -->
+                <div class="p-6 border border-surface-container-highest bg-background">
+                  <span class="font-label-mono text-primary-container text-xs block mb-2">// PHASE 01</span>
+                  <h4 class="font-headline-lg text-xl mb-3 uppercase text-white">IDENTIFICATION</h4>
+                  <p class="font-body-md text-sm text-white">Spotting the subtle biases and stress triggers that hinder decision-making.</p>
+                </div>
+                <!-- PHASE II -->
+                <div class="p-6 border border-surface-container-highest bg-background">
+                  <span class="font-label-mono text-primary-container text-xs block mb-2">// PHASE 02</span>
+                  <h4 class="font-headline-lg text-xl mb-3 uppercase text-white">ALCHEMY</h4>
+                  <p class="font-body-md text-sm text-white">Building new behavioral habits to increase speed and psychological focus.</p>
+                </div>
+                <!-- PHASE III -->
+                <div class="p-6 border border-surface-container-highest bg-background">
+                  <span class="font-label-mono text-primary-container text-xs block mb-2">// PHASE 03</span>
+                  <h4 class="font-headline-lg text-xl mb-3 uppercase text-white">COMMAND</h4>
+                  <p class="font-body-md text-sm text-white">Implementing communication protocols and boundaries for permanent professional authority.</p>
+                </div>
+              </div>
+              
+              <div class="mt-8 flex justify-end">
+                <a href="#booking" class="brutalist-button px-10 py-4 font-label-mono text-center block text-white">APPLICATION ONLY</a>
+              </div>
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXECUTIVE ENDORSEMENTS (solid bg masking the shader) -->
+    <section class="py-stack-lg bg-background border-b border-surface-container-highest" id="endorsements">
+      <div class="px-margin-desktop">
+        <div class="flex justify-between items-end mb-stack-md">
+          <div>
+            <span class="font-label-mono text-primary-container text-sm tracking-widest block mb-2 uppercase">// VERIFIED PROOF OF AUTHORITY</span>
+            <h2 class="font-display-md text-6xl uppercase text-white">EXECUTIVE ENDORSEMENTS</h2>
+          </div>
+          <div class="flex gap-4">
+            <button id="prev-quote" class="w-16 h-16 brutalist-border flex items-center justify-center hover:bg-primary-container transition-colors group text-white">
+              <span class="font-label-mono text-2xl group-hover:text-white font-bold">&lt;</span>
+            </button>
+            <button id="next-quote" class="w-16 h-16 brutalist-border flex items-center justify-center hover:bg-primary-container transition-colors group text-white">
+              <span class="font-label-mono text-2xl group-hover:text-white font-bold">&gt;</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Active quote container -->
+        <div class="grid grid-cols-1 md:grid-cols-1 border border-surface-container-highest bg-surface-container-highest">
+          <div class="bg-background p-12 transition-all duration-300 min-h-[300px] flex flex-col justify-between" id="quote-slider-box">
+            <div>
+              <div class="flex mb-6">
+                <span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+              </div>
+              <p class="font-body-lg text-2xl mb-8 leading-tight uppercase text-white" id="quote-text">
+                "Natalie’s advisory dismantled internal bottlenecks and fundamentally shifted how I maintain authority in highly complex institutional environments. This is applied behavioral leverage I was missing."
+              </p>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-primary-container flex-shrink-0"></div>
+              <div>
+                <p class="font-label-mono font-bold uppercase text-white" id="quote-author">CONFIDENTIAL OPERATOR</p>
+                <p class="font-label-mono text-xs opacity-60 uppercase text-white" id="quote-title">SENIOR EXECUTIVE, U.S. DEPARTMENT OF HOMELAND SECURITY</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. THE PROOF OF IMPACT (solid bg, with custom motivation sequence GIF background) -->
+    <section class="relative py-stack-lg overflow-hidden h-[819px] border-b border-surface-container-highest bg-background" id="proof">
+      <div class="absolute inset-0 z-0">
+        <img class="w-full h-full object-cover grayscale brightness-50" alt="Natalie Stavola on stage at Keynote" src="https://images.squarespace-cdn.com/content/6a6beb1e20f357429bbda93c/b1e5531e-4c48-44ca-afbc-e52157f13fce/banner+motivation+sequence.gif?content-type=image%2Fgif"/>
+      </div>
+      
+      <!-- Top-right isolated details block following the clamp modular scale -->
+      <div class="absolute top-8 right-8 md:top-12 md:right-12 text-right z-10">
+        <span class="font-label-mono text-primary-container text-xs md:text-sm tracking-widest block mb-2 uppercase">// STAGE DEMONSTRATION</span>
+        <h2 class="font-display-md text-[clamp(1.5rem,4vw,3rem)] leading-none uppercase text-white mix-blend-difference">THE PROOF OF IMPACT</h2>
+      </div>
+
+      <!-- Isolated Play Button directly centered on the screen -->
+      <div class="relative z-10 h-full flex flex-col items-center justify-center text-center bg-black/30">
+        <button class="brutalist-button px-12 py-6 flex items-center gap-4 group text-white">
+          <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+          <span class="font-headline-lg text-2xl uppercase">[PLAY]</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 8. THE BOOKING GATE (transparent bg to show shader at its brightest) -->
+    <section class="py-stack-lg border-b border-surface-container-highest bg-transparent" id="booking">
+      <div class="px-margin-desktop">
+        <span class="font-label-mono text-primary-container text-sm tracking-widest block mb-4 uppercase">// TO BOOK NATALIE</span>
+        
+        <div class="max-w-4xl mx-auto border border-primary-container p-8 mb-12 bg-surface/90 text-left">
+          <span class="font-label-mono text-primary-container font-bold text-lg block mb-4">VETTED ADVISORY & KEYNOTES</span>
+          <p class="font-body-lg text-lg leading-relaxed text-white">
+            Natalie partners with organizations, universities, and leaders committed to genuine behavioral progress. Intake is strictly limited to ensure uncompromising intervention.
+          </p>
+        </div>
+
+        <div class="text-center">
+          <div class="flex flex-col md:flex-row gap-8 justify-center">
+            <a href="mailto:concierge@stavola.coach" class="brutalist-button px-12 py-8 font-headline-lg text-3xl uppercase transition-all text-white">
+              [ CONTACT CONCIERGE ]
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. THE TRUST BAR (Responsive White background bar with stenciled transparent logo windows) -->
+    <section class="h-44 md:h-32 bg-transparent border-b border-surface-container-highest relative overflow-hidden">
+      <!-- DESKTOP STENCIL: Single Row, Custom Order: Yahoo! Life, Fox, The CW, People, Digital Journal -->
+      <svg class="hidden md:block absolute inset-0 w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <mask id="as-seen-mask-desktop" x="0" y="0" width="100%" height="100%">
+            <rect x="0" y="0" width="100%" height="100%" fill="white" />
+            <text x="50%" y="25" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="900" letter-spacing="4" fill="black" text-anchor="middle" dominant-baseline="middle">AS SEEN ON:</text>
+            <text x="14%" y="70" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="900" fill="black" text-anchor="middle" dominant-baseline="middle">YAHOO! LIFE</text>
+            <text x="32%" y="70" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="900" fill="black" text-anchor="middle" dominant-baseline="middle">FOX</text>
+            <text x="48%" y="70" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="900" fill="black" text-anchor="middle" dominant-baseline="middle">THE CW</text>
+            <text x="64%" y="70" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="900" fill="black" text-anchor="middle" dominant-baseline="middle">PEOPLE</text>
+            <text x="84%" y="70" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="900" fill="black" text-anchor="middle" dominant-baseline="middle">DIGITAL JOURNAL</text>
+          </mask>
+        </defs>
+        <rect x="0" y="0" width="100%" height="100%" fill="white" mask="url(#as-seen-mask-desktop)" />
+      </svg>
+
+      <!-- MOBILE STENCIL: Tall 3-over-2 stacked layout to prevent squishing and overlap -->
+      <svg class="block md:hidden absolute inset-0 w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <mask id="as-seen-mask-mobile" x="0" y="0" width="100%" height="100%">
+            <rect x="0" y="0" width="100%" height="100%" fill="white" />
+            <text x="50%" y="22" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="900" letter-spacing="4" fill="black" text-anchor="middle" dominant-baseline="middle">AS SEEN ON:</text>
+            <!-- Row 1: Yahoo! Life, Fox, The CW -->
+            <text x="20%" y="65" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="900" fill="black" text-anchor="middle" dominant-baseline="middle">YAHOO! LIFE</text>
+            <text x="53%" y="65" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="900" fill="black" text-anchor="middle" dominant-baseline="middle">FOX</text>
+            <text x="80%" y="65" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="900" fill="black" text-anchor="middle" dominant-baseline="middle">THE CW</text>
+            <!-- Row 2: People, Digital Journal -->
+            <text x="32%" y="112" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="900" fill="black" text-anchor="middle" dominant-baseline="middle">PEOPLE</text>
+            <text x="68%" y="112" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="900" fill="black" text-anchor="middle" dominant-baseline="middle">DIGITAL JOURNAL</text>
+          </mask>
+        </defs>
+        <rect x="0" y="0" width="100%" height="100%" fill="white" mask="url(#as-seen-mask-mobile)" />
+      </svg>
+    </section>
+
+    <!-- 10. FOOTER & METADATA -->
+    <footer class="w-full px-margin-desktop py-stack-md flex flex-col md:flex-row justify-between items-center bg-background border-t border-surface-container-highest">
+      <div class="mb-8 md:mb-0">
+        <h2 class="font-headline-lg text-headline-lg text-white uppercase">STAVOLA</h2>
+        <p class="font-label-mono text-xs text-on-surface-variant mt-2 uppercase">
+          B.A. Psychology & Communications | Certified NLP Practitioner
+        </p>
+      </div>
+      <div class="flex gap-12 font-label-mono text-label-mono uppercase">
+        <button onclick="toggleModal('privacy-modal')" class="text-on-surface-variant hover:text-primary-container underline transition-colors focus:outline-none">PRIVACY POLICY</button>
+        <button onclick="toggleModal('terms-modal')" class="text-on-surface-variant hover:text-primary-container underline transition-colors focus:outline-none">TERMS OF SERVICE</button>
+      </div>
+      <p class="font-label-mono text-label-mono text-on-surface-variant mt-8 md:mt-0">
+        © 2026 NATALIE STAVOLA. ALL RIGHTS RESERVED.
+      </p>
+    </footer>
+  </main>
+
+  <!-- ==========================================================================
+       PRIVACY POLICY MODAL (INLINE POP-UP)
+       ========================================================================== -->
+  <div id="privacy-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-background border border-primary-container max-w-2xl w-full p-8 max-h-[85vh] overflow-y-auto relative brutalist-border">
+      <button onclick="toggleModal('privacy-modal')" class="absolute top-4 right-4 font-label-mono text-primary-container text-lg hover:text-white transition-colors">[ X ]</button>
+      <h2 class="font-headline-lg text-3xl text-white mb-6 uppercase">// PRIVACY DISCLOSURE</h2>
+      <div class="space-y-4 font-body-md text-sm text-neutral-300 leading-relaxed">
+        <p class="font-bold text-white">LAST UPDATED: AUGUST 2026</p>
+        <p>This disclosure describes our standard practices regarding collected user data and cookies. Natalie Stavola operates with uncompromising standard legal protocols.</p>
+        
+        <h3 class="font-headline-lg text-lg text-white mt-4 uppercase">// 1. DATA COLLECTION</h3>
+        <p>We only collect personal information that you explicitly submit, such as name, email address, or phone number via direct intake registration or concierge requests. All communications and intake data are treated with strict confidentiality.</p>
+        
+        <h3 class="font-headline-lg text-lg text-white mt-4 uppercase">// 2. COOKIES & TRACKING</h3>
+        <p>Our infrastructure utilizes essential website cookies to ensure fast performance times, dynamic layouts, and core site navigation. By using this site, you agree to standard analytical metrics processing. You can disable cookies in your browser settings at any time.</p>
+        
+        <h3 class="font-headline-lg text-lg text-white mt-4 uppercase">// 3. CONTACT PROTOCOLS</h3>
+        <p>If you have any questions, wish to request data erasure, or need clarifications, submit all enquiries directly to: <a href="mailto:concierge@stavola.coach" class="text-primary-container underline font-bold">concierge@stavola.coach</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       TERMS & CONDITIONS MODAL (INLINE POP-UP)
+       ========================================================================== -->
+  <div id="terms-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-background border border-primary-container max-w-2xl w-full p-8 max-h-[85vh] overflow-y-auto relative brutalist-border">
+      <button onclick="toggleModal('terms-modal')" class="absolute top-4 right-4 font-label-mono text-primary-container text-lg hover:text-white transition-colors">[ X ]</button>
+      <h2 class="font-headline-lg text-3xl text-white mb-6 uppercase">// TERMS of SERVICE</h2>
+      <div class="space-y-4 font-body-md text-sm text-neutral-300 leading-relaxed">
+        <p class="font-bold text-white">LAST UPDATED: AUGUST 2026</p>
+        <p>By accessing or utilizing any coaching resources, keynotes, sums, and corporate advisories provided by Natalie Stavola, you agree to these legal conditions.</p>
+        
+        <h3 class="font-headline-lg text-lg text-white mt-4 uppercase">// 1. SERVICE ENGAGEMENT</h3>
+        <p>All private advisory programs, corporate consults, and intake diagnostics are subject to strictly limited availability. Engagement is secured through vetting only. Natalie Stavola reserves the right to reject any application for advisory services.</p>
+        
+        <h3 class="font-headline-lg text-lg text-white mt-4 uppercase">// 2. BILLING & CANCELLATIONS</h3>
+        <p>Copyright and legal frameworks require engagement fees to be settled prior to intake consultation. Request cancellations 48 hours prior to service block windows.</p>
+        
+        <h3 class="font-headline-lg text-lg text-white mt-4 uppercase">// 3. COMMUNICATIONS</h3>
+        <p>All institutional inquiries, bookings, and legal communications should be processed directly to: <a href="mailto:concierge@stavola.coach" class="text-primary-container underline font-bold">concierge@stavola.coach</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fade in sections on scroll
+    const observerOptions = {
+        threshold: 0.1
+    };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('opacity-100');
+                entry.target.classList.remove('opacity-0', 'translate-y-10');
+            }
+        });
+    }, observerOptions);
+    document.querySelectorAll('section').forEach(section => {
+        section.classList.add('transition-all', 'duration-1000', 'ease-out');
+    });
+
+    // Drawer menu open/close logic
+    const drawerMenu = document.getElementById('drawer-menu');
+    function toggleMenu() {
+      if (drawerMenu) {
+        drawerMenu.classList.toggle('-translate-x-full');
+      }
+    }
+
+    // Modal show/hide logic
+    function toggleModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.toggle('hidden');
+      }
+    }
+
+    // Global WebGL Shader (Featured throughout the site in background, scroll reactive)
+    (function() {
+      const canvas = document.getElementById('bg-shader-canvas');
+      function syncSize() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width  = w;
+          canvas.height = h;
+        }
+      }
+      window.addEventListener('resize', syncSize);
+      syncSize();
+      
+      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+      if (!gl) return;
+      
+      const vs = `attribute vec2 a_position;
+    varying vec2 v_texCoord;
+    void main() {
+      v_texCoord = a_position * 0.5 + 0.5;
+      gl_Position = vec4(a_position, 0.0, 1.0);
+    }`;
+    
+      const fs = `precision highp float;
+    varying vec2 v_texCoord;
+    uniform float u_time;
+    uniform float u_scroll;
+    uniform vec2 u_resolution;
+    void main() {
+        vec2 uv = v_texCoord;
+        float t = u_time * 0.12;
+        float motion = sin(uv.x * 2.5 + t) * cos(uv.y * 1.8 - t * 0.4);
+        motion += sin(uv.y * 4.0 - t * 0.8) * cos(uv.x * 3.5 + t * 0.6) * 0.5;
+        vec3 baseColor = vec3(0.01, 0.01, 0.01);
+        // Mixed with a deep Royal Violet color matching #7C3AED
+        vec3 electricViolet = vec3(124.0/255.0, 58.0/255.0, 237.0/255.0);
+        float vignette = 1.2 - length(uv - 0.5) * 1.2;
+        vignette = clamp(vignette, 0.0, 1.0);
+        float mixFactor = smoothstep(0.3, 0.7, motion * 0.5 + 0.5);
+        
+        // Brighter base intensity to make WebGL shader clearly visible
+        float intensity = 0.35 + (u_scroll * 0.55);
+        vec3 finalColor = mix(baseColor, electricViolet * intensity, mixFactor);
+        finalColor *= vignette;
+        gl_FragColor = vec4(finalColor, 1.0);
+    }`;
+    
+      function cs(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      }
+      
+      const prog = gl.createProgram();
+      gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+      
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+      
+      const pos = gl.getAttribLocation(prog, 'a_position');
+      gl.enableVertexAttribArray(pos);
+      gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+      
+      const uTime = gl.getUniformLocation(prog, 'u_time');
+      const uScroll = gl.getUniformLocation(prog, 'u_scroll');
+      const uRes = gl.getUniformLocation(prog, 'u_resolution');
+      
+      let currentScroll = 0;
+      window.addEventListener('scroll', () => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        currentScroll = maxScroll > 0 ? (window.scrollY / maxScroll) : 0;
+      });
+      
+      function render(t) {
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        if (uTime) gl.uniform1f(uTime, t * 0.001);
+        if (uScroll) gl.uniform1f(uScroll, currentScroll);
+        if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        requestAnimationFrame(render);
+      }
+      render(0);
+    })();
+
+    // Dynamic Parallax Scroll Effect for the Bio Quote & Rotation for Tactics Eye
+    const bioSection = document.getElementById('bio');
+    const bioQuote = document.getElementById('bio-quote');
+    const tacticsSection = document.getElementById('tactics');
+    const tacticsEye = document.getElementById('tactics-eye');
+    window.addEventListener('scroll', () => {
+      const viewHeight = window.innerHeight;
+      
+      if (bioSection && bioQuote) {
+        const rect = bioSection.getBoundingClientRect();
+        if (rect.top < viewHeight && rect.bottom > 0) {
+          const totalRunway = viewHeight + rect.height;
+          const progress = (viewHeight - rect.top) / totalRunway;
+          const clampedProgress = Math.max(0, Math.min(1, progress));
+          
+          // Multiplier controls how far down the quote lands as you scroll
+          const maxTranslation = window.innerWidth < 768 ? 60 : 120; 
+          const translateY = clampedProgress * maxTranslation;
+          
+          bioQuote.style.transform = `translateY(${translateY}px)`;
+        }
+      }
+
+      // Tactics Eye Scroll-Reactive Rotation (Subtle 15 degrees maximum rotation)
+      if (tacticsSection && tacticsEye) {
+        const rect = tacticsSection.getBoundingClientRect();
+        if (rect.top < viewHeight && rect.bottom > 0) {
+          const progress = (viewHeight - rect.top) / (viewHeight + rect.height);
+          const clampedProgress = Math.max(0, Math.min(1, progress));
+          const rotation = clampedProgress * 15;
+          tacticsEye.style.transform = `rotate(${rotation}deg)`;
+        }
+      }
+    });
+
+    // Quote Carousel state-machine
+    const quotes = [
+      {
+        text: `"Natalie’s advisory dismantled internal bottlenecks and fundamentally shifted how I maintain authority in highly complex institutional environments. This is applied behavioral leverage I was missing."`,
+        author: "CONFIDENTIAL OPERATOR",
+        title: "SENIOR EXECUTIVE, U.S. DEPARTMENT OF HOMELAND SECURITY"
+      },
+      {
+        text: `"When high-stakes decisions carry multi-million dollar consequences, standard leadership advice fails. Natalie provides surgical behavioral clarity that immediately translates to bottom-line execution."`,
+        author: "MANAGING PARTNER",
+        title: "GLOBAL PRIVATE PE FIRM"
+      },
+      {
+        text: `"Her keynote was the single highest-rated session at our annual summit. She does not deliver motivation—she installs systemic friction resilience across entire executive teams."`,
+        author: "CHIEF PEOPLE OFFICER",
+        title: "FORTUNE 100 TECHNOLOGY ENTERPRISE"
+      }
+    ];
+
+    let currentQuoteIndex = 0;
+    const quoteText = document.getElementById('quote-text');
+    const quoteAuthor = document.getElementById('quote-author');
+    const quoteTitle = document.getElementById('quote-title');
+    const prevBtn = document.getElementById('prev-quote');
+    const nextBtn = document.getElementById('next-quote');
+
+    function updateQuote(index) {
+      const q = quotes[index];
+      const box = document.getElementById('quote-slider-box');
+      box.style.opacity = 0;
+      setTimeout(() => {
+        quoteText.textContent = q.text;
+        quoteAuthor.textContent = q.author;
+        quoteTitle.textContent = q.title;
+        box.style.opacity = 1;
+      }, 150);
+    }
+
+    if (prevBtn && nextBtn) {
+      prevBtn.addEventListener('click', () => {
+        currentQuoteIndex = (currentQuoteIndex - 1 + quotes.length) % quotes.length;
+        updateQuote(currentQuoteIndex);
+      });
+      nextBtn.addEventListener('click', () => {
+        currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+        updateQuote(currentQuoteIndex);
+      });
+    }
+  </script>
+</body>
+</html>
